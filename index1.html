@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>Kaspi.kz - Удостоверение личности</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="style1.css" />
+    <style>
+        #preview {
+            margin: -50px 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-height: 60vh;
+            overflow: hidden;
+            touch-action: none;
+            position: relative;
+        }
+        .zoomable-image {
+            max-width: none;
+            max-height: none;
+            border-radius: 12px;
+            touch-action: none;
+            user-select: none;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform-origin: 0 0;
+        }
+        .copy-icon {
+            height: 18px !important;
+            width: 22px !important;
+            cursor: pointer;
+        }
+        .back-icon {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<!-- QR Modal -->
+<div id="qrOverlay" class="qr-overlay" aria-hidden="true">
+    <div class="qr-backdrop" id="qrBackdrop"></div>
+    <div class="qr-sheet" role="dialog" aria-modal="true" aria-label="Удостоверение личности">
+        <button class="qr-close" id="qrClose" aria-label="Закрыть">&times;</button>
+        <div class="qr-sheet-header">
+            <h2>Удостоверение личности</h2>
+        </div>
+        <div class="qr-sheet-body">
+            <p class="qr-instruction">Покажите QR-код сотруднику</p>
+            <div class="qr-image-wrap">
+                <img src="./qroo.jpg" alt="QR-код" class="qr-image">
+            </div>
+            <p class="qr-or">или скажите код</p>
+            <p class="qr-code">080824</p>
+        </div>
+    </div>
+</div>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">
+                <img src="arrow.png" alt="Назад" class="back-icon" onclick="history.back()"/>
+                <h1 class="text-title">Удостоверение личности</h1>
+            </div>
+            <div class="tab">
+                <div class="btntab">
+                    <input type="radio" id="tab-btn-1" name="tab-btn" checked />
+                    <label for="tab-btn-1">Документ</label>
+                    <input type="radio" id="tab-btn-2" name="tab-btn" />
+                    <label for="tab-btn-2">Реквизиты</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="doc" class="tab-content active">
+            <div class="middle">
+                <div class="img-upload">
+                    <div id="upload-container">
+                        <input type="file" id="idupload" accept="image/*" style="display: none;" />
+                        <label for="idupload" id="upload-label">Загрузить</label>
+                        <div id="preview" style="display: flex; justify-content: center;"></div>
+                    </div>
+                </div>
+                <div class="footer">
+                    <div class="btnfooter" id="docbtn">
+                        <button id="btnftr1">
+                            <img src="qr.png" alt="" class="qrbtn" />
+                            Предъявить документ
+                        </button>
+                        <button id="btnftr2" class="share">
+                            <img src="upload.png" alt="" class="uploadbtn" />
+                            Отправить документ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="req" class="tab-content">
+            <ul class="rekvizit">
+                <li>
+                    <span class="atritem">ФИО</span>
+                    <input type="text" maxlength="32" spellcheck="false" class="rekitem" id="fio" style="margin-right: 25px;" placeholder="Иванов Иван Иванович"/>
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('fio')"/>
+                </li>
+                <li>
+                    <span class="atritem">ИИН</span>
+                    <input type="text" maxlength="12" spellcheck="false" class="rekitem" id="iin" style="margin-right: 25px;" placeholder="123456789012"/>
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('iin')"/>
+                </li>
+                <li>
+                    <span class="atritem">Дата рождения</span>
+                    <input type="text" maxlength="10" spellcheck="false" class="rekitem" id="birth" style="margin-right: 25px;" placeholder="01.01.1990"/>
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('birth')"/>
+                </li>
+                <li>
+                    <span class="atritem">Номер документа</span>
+                    <input type="text" maxlength="9" spellcheck="false" class="rekitem" id="docnum" style="margin-right: 25px;" placeholder="123456789">
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('docnum')"/>
+                </li>
+                <li>
+                    <span class="atritem">Дата выдачи</span>
+                    <input type="text" maxlength="10" spellcheck="false" class="rekitem" id="issue" style="margin-right: 25px;" placeholder="01.01.2020">
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('issue')"/>
+                </li>
+                <li>
+                    <span class="atritem">Срок действия</span>
+                    <input type="text" maxlength="10" spellcheck="false" class="rekitem" id="expiry" style="margin-right: 25px;" placeholder="01.01.2030">
+                    <img src="copy.png" alt="Копировать" class="copy-icon" onclick="copyText('expiry')"/>
+                </li>
+            </ul>
+            <div class="footer">
+                <div class="btnfooter" id="docbtn">
+                    <button id="btnftr2" class="share">
+                        <img src="upload.png" alt="" class="uploadbtn" />
+                        Отправить реквизиты
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Регистрация Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const input = document.getElementById("idupload");
+            const preview = document.getElementById("preview");
+            const label = document.getElementById("upload-label");
+            const tabBtn1 = document.getElementById("tab-btn-1");
+            const tabBtn2 = document.getElementById("tab-btn-2");
+            const doc = document.getElementById("doc");
+            const req = document.getElementById("req");
+
+            function showImage(src) {
+                const img = document.createElement("img");
+                img.src = src;
+                img.classList.add("zoomable-image");
+                preview.innerHTML = "";
+                preview.appendChild(img);
+                label.style.display = "none";
+            }
+
+            function updateTabs() {
+                if (tabBtn1.checked) {
+                    doc.classList.add("active");
+                    req.classList.remove("active");
+                    const saved = localStorage.getItem("uploadedImage");
+                    if (saved) {
+                        showImage(saved);
+                    } else {
+                        label.style.display = "inline-block";
+                        preview.innerHTML = "";
+                    }
+                } else {
+                    req.classList.add("active");
+                    doc.classList.remove("active");
+                    label.style.display = "none";
+                    preview.innerHTML = "";
+                }
+            }
+
+            tabBtn1.addEventListener("change", updateTabs);
+            tabBtn2.addEventListener("change", updateTabs);
+            tabBtn1.checked = true;
+            updateTabs();
+
+            input.addEventListener("change", function () {
+                const file = this.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const src = e.target.result;
+                    localStorage.setItem("uploadedImage", src);
+                    showImage(src);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Сохранение реквизитов
+            const rekvizitInputs = document.querySelectorAll('.rekvizit input');
+            rekvizitInputs.forEach((input, index) => {
+                const saved = localStorage.getItem('rekvizit' + index);
+                if (saved) input.value = saved;
+                input.addEventListener('input', () => {
+                    localStorage.setItem('rekvizit' + index, input.value);
+                });
+            });
+
+            // Zoom и панорамирование
+            let startDistance = 0;
+            let currentScale = 1;
+            let currentX = 0;
+            let currentY = 0;
+            let isPanning = false;
+            let startX = 0;
+            let startY = 0;
+
+            preview.addEventListener("touchstart", function(e) {
+                const img = preview.querySelector("img");
+                if (!img) return;
+                if (e.touches.length === 2) {
+                    startDistance = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    isPanning = false;
+                } else if (e.touches.length === 1 && currentScale > 1) {
+                    isPanning = true;
+                    startX = e.touches[0].clientX - currentX;
+                    startY = e.touches[0].clientY - currentY;
+                }
+            }, { passive: false });
+
+            preview.addEventListener("touchmove", function(e) {
+                const img = preview.querySelector("img");
+                if (!img) return;
+                e.preventDefault();
+                if (e.touches.length === 2) {
+                    const newDistance = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    const scaleChange = newDistance / startDistance;
+                    let newScale = currentScale * scaleChange;
+                    if (newScale < 1) newScale = 1;
+                    if (newScale > 5) newScale = 5;
+                    img.style.transform = `translate(${currentX}px, ${currentY}px) scale(${newScale})`;
+                } else if (e.touches.length === 1 && isPanning) {
+                    currentX = e.touches[0].clientX - startX;
+                    currentY = e.touches[0].clientY - startY;
+                    const maxX = (currentScale - 1) * preview.offsetWidth / 2;
+                    const maxY = (currentScale - 1) * preview.offsetHeight / 2;
+                    currentX = Math.max(-maxX, Math.min(maxX, currentX));
+                    currentY = Math.max(-maxY, Math.min(maxY, currentY));
+                    img.style.transform = `translate(${currentX}px, ${currentY}px) scale(${currentScale})`;
+                }
+            }, { passive: false });
+
+            preview.addEventListener("touchend", function() {
+                const img = preview.querySelector("img");
+                if (!img) return;
+                const style = window.getComputedStyle(img);
+                const matrix = new WebKitCSSMatrix(style.transform);
+                currentScale = Math.max(matrix.a, 1);
+            });
+
+            // QR modal
+            const openBtn = document.querySelector('#btnftr1');
+            const overlay = document.getElementById('qrOverlay');
+            const closeBtn = document.getElementById('qrClose');
+            const backdrop = document.getElementById('qrBackdrop');
+
+            if (openBtn && overlay) {
+                function openModal() {
+                    overlay.classList.add('open');
+                    overlay.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeModal() {
+                    overlay.classList.remove('open');
+                    overlay.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = '';
+                }
+
+                openBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    openModal();
+                });
+
+                closeBtn.addEventListener('click', closeModal);
+                backdrop.addEventListener('click', closeModal);
+                overlay.addEventListener('click', function(e){
+                    if (e.target === overlay) closeModal();
+                });
+
+                document.addEventListener('keydown', function(e){
+                    if (e.key === 'Escape' && overlay.classList.contains('open')) {
+                        closeModal();
+                    }
+                });
+            }
+
+            // Share functionality
+            document.getElementById("btnftr2").addEventListener("click", async () => {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: "Удостоверение личности",
+                            text: "Мои документы",
+                            url: window.location.href
+                        });
+                    } catch (err) {
+                        console.log("Ошибка при отправке:", err);
+                    }
+                } else {
+                    alert("Ваш браузер не поддерживает системное меню поделиться");
+                }
+            });
+        });
+
+        function copyText(elementId) {
+            const input = document.getElementById(elementId);
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            alert("Текст скопирован: " + input.value);
+        }
+    </script>
+</body>
+</html>
